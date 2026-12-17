@@ -1,0 +1,40 @@
+DAZ — cara pasang (5 menit)
+
+ISI FOLDER
+  server.js      server DAZ (Node.js, tanpa instal library apa pun)
+  DAZ.html       tampilan DAZ (sudah berisi game Petak Umpet)
+  package.json   penanda untuk hosting
+
+CARA 1 — TES DI KOMPUTER / HP SATU WIFI
+  1. Pasang Node.js (nodejs.org), lalu di folder ini jalankan:  node server.js
+  2. Buka http://localhost:3000 (atau http://IP-KOMPUTER:3000 dari HP di Wi-Fi yang sama)
+
+CARA 2 — ONLINE UNTUK SEMUA ORANG (hosting)
+  Upload folder ini ke GitHub, lalu buat "Web Service" Node di Render.com / Railway / Fly.io / VPS.
+    Build command : (kosong)
+    Start command : node server.js
+  Setelah jadi, bagikan link-nya (https://nama-kamu.onrender.com). Semua orang yang membuka
+  link itu otomatis memakai server yang sama, jadi game & teman muncul di semua HP.
+
+PENTING — PENYIMPANAN
+  Data (akun, teman, game upload) disimpan di folder "data" (bisa diubah: DAZ_DATA=/path).
+  Hosting gratis biasanya MENGHAPUS folder itu saat restart/deploy ulang. Supaya game tidak hilang,
+  pasang "Disk/Volume" di hosting dan arahkan DAZ_DATA ke sana (mis. DAZ_DATA=/var/data).
+  Hosting gratis juga "tidur" kalau sepi; buka pertama kali bisa lambat ~30 detik.
+
+MODERASI
+  Set variabel DAZ_ADMIN=kata-rahasia, lalu hapus game apa pun dengan:
+  curl -X DELETE -H "x-admin: kata-rahasia" https://servermu/api/games/ID_GAME
+
+KEAMANAN
+  Game buatan orang jalan di kotak aman (sandbox): tidak bisa membaca akun DAZ,
+  tapi tetap kode orang lain — jangan buka game dari orang yang tidak kamu percaya.
+  Batas: 6 upload/jam per akun, 3 MB per game.
+
+DAZ.html DIBUKA SENDIRI (tanpa server)
+  Bisa, tapi hanya game bawaan (offline). Isi alamat server di layar awal / Profil untuk terhubung.
+
+UNTUK PEMBUAT GAME
+  Di dalam game tersedia window.DAZ = { user:{id,name,color}, join, gid }.
+  Panggil DAZ.exit() untuk keluar ke DAZ. Kirim parent.postMessage({daz:"room",code:"ABCDE"},"*")
+  secara berkala agar teman bisa menekan "Gabung" ke room-mu; join berisi kode saat teman bergabung.
